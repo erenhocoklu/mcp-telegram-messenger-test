@@ -1,0 +1,71 @@
+{
+  "name": "Telegram Bot Test 1",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "send-telegram",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "67765ba3-62e5-452c-adbe-ca00cc4ac4f8",
+      "name": "Webhook",
+      "webhookId": "ba46209d-7c92-4bad-9a49-081a62c89f25"
+    },
+    {
+      "parameters": {
+        "chatId": "8523085696",
+        "text": "={{ $json.body.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7627d0c8-8b06-4c6a-b5b1-c6550c94cb1a",
+      "name": "Send a text message",
+      "webhookId": "d913845e-6c1e-40ec-8781-81e6ba540aea",
+      "credentials": {
+        "telegramApi": {
+          "id": "M5ZKRWV8fQO1vhVa",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "984834f5-5933-4efa-83d8-a64e303c8714",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "df7be0ae8fd4b2521d95fc3246a77241cbbfa36f95495375d7c87d625669de24"
+  },
+  "id": "VUQVAckkUIK2s3B0",
+  "tags": []
+}
